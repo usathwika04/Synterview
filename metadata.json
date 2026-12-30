@@ -1,0 +1,6 @@
+{
+  "name": "Atelier Mock",
+  "description": "Executive AI mock interview studio featuring a bold, classy female interviewer voice, live voice transcription, adaptive questioning, and detailed debrief reports.",
+  "requestFramePermissions": ["microphone", "camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

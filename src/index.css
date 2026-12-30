@@ -1,0 +1,151 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --color-espresso: #0D0B09;
+  --color-umber: #14110E;
+  --color-umber-soft: #1B1713;
+  --color-cream: #F4EEE6;
+  --color-taupe: #A89C8D;
+  --color-sand: #E6BE8A;
+  --color-bronze: #C48F52;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #0D0B09;
+    color: #F4EEE6;
+    color-scheme: dark;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.synterview-orb-sphere {
+  background: radial-gradient(
+    circle at 34% 28%,
+    #FFF0D4 0%,
+    #F0C68C 22%,
+    #D69B5C 48%,
+    #9C6432 76%,
+    #4E2E14 100%
+  );
+  box-shadow:
+    inset -18px -22px 44px rgba(32, 16, 6, 0.72),
+    inset 14px 12px 32px rgba(255, 244, 219, 0.42),
+    0 0 60px rgba(214, 155, 92, 0.22);
+}
+
+.synterview-orb-mini {
+  background: radial-gradient(
+    circle at 33% 28%,
+    #FFF1D6 0%,
+    #F0C68C 26%,
+    #CE8E50 56%,
+    #7B4820 88%,
+    #462710 100%
+  );
+  box-shadow:
+    inset -4px -5px 10px rgba(32, 16, 6, 0.65),
+    0 0 18px rgba(214, 155, 92, 0.26);
+}
+
+@keyframes orbBreathe {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.72;
+  }
+  50% {
+    transform: scale(1.045);
+    opacity: 1;
+  }
+}
+
+.orb-ring-breathe {
+  animation: orbBreathe 4.4s ease-in-out infinite;
+}
+
+.orb-ring-breathe-slow {
+  animation: orbBreathe 5.8s ease-in-out infinite reverse;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(214, 165, 107, 0.2);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(214, 165, 107, 0.38);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orb-ring-breathe,
+  .orb-ring-breathe-slow {
+    animation: none !important;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  header,
+  .no-print {
+    display: none !important;
+  }
+  html,
+  body {
+    background: #ffffff !important;
+    color: #1a1410 !important;
+  }
+  main {
+    max-width: 100% !important;
+    padding: 0 !important;
+  }
+  main section {
+    background: #ffffff !important;
+    border: 1px solid #d9d0c4 !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+  }
+  main h1,
+  main h2,
+  main p,
+  main td,
+  main th,
+  main span,
+  main div {
+    color: #1a1410 !important;
+  }
+  main svg text {
+    fill: #1a1410 !important;
+  }
+  main svg polygon:not(:last-of-type),
+  main svg line {
+    stroke: #c9bfb2 !important;
+  }
+  main .print-bar-fill {
+    background-color: #c48f52 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  main .print-accordion-body {
+    background: #faf7f2 !important;
+    border-color: #dfd6ca !important;
+  }
+}
